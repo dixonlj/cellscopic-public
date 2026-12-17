@@ -1,0 +1,12 @@
+# Python 3.10+ ; install a CPU or CUDA build of torch to match your machine.
+torch>=2.1
+torchvision>=0.16
+timm>=0.9
+numpy
+pandas
+scikit-learn
+pillow
+opencv-python-headless
+matplotlib
+pyarrow
+huggingface_hub

@@ -1,0 +1,7 @@
+{
+ "backbone": "dinobloom_b",
+ "blast_threshold": 0.135,
+ "review_threshold": 0.1,
+ "abnormal_threshold": 0.585,
+ "selected": "ft1"
+}

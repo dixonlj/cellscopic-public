@@ -1,0 +1,19 @@
+Cellscopic
+Copyright 2026 Liam Dixon
+
+For research and education use only — not for diagnosis.
+
+This product includes software and model definitions from DinoBloom
+(MarrLab, https://github.com/marrlab/DinoBloom ;
+weights: https://huggingface.co/MarrLab/DinoBloom), licensed under the
+Apache License, Version 2.0.
+
+Koch et al., "DinoBloom: A Foundation Model for Generalizable Cell
+Embeddings in Hematology", MICCAI 2024, arXiv:2404.05022.
+
+No DinoBloom weights, and no Cellscopic model weights, are included in
+this repository.
+
+Third-party datasets are not included. Their licences and required
+attributions are listed in docs/DATASETS.md. The Apache-2.0 licence of
+this repository's code does not change the licence terms of any dataset.

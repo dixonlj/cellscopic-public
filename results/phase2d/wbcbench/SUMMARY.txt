@@ -1,0 +1,42 @@
+Cellscopic cellscopic_phase2d_dinobloom_b.pth (LOCKED) — WBCBench 2026 external test
+For research and education use only — not for diagnosis.
+
+Data: WBCBench 2026 pristine phase2_test, n=16,467 (King Chulalongkorn Memorial Hospital,
+CellaVision DI-60, Wright-Giemsa). Scored n=16,453; unscored (PC/PLY, and VLY if no reactive class) n=14.
+VLY: Level-1 abnormal 0.619, called blast 74.
+Model, stain reference and thresholds unchanged from training kernel (blast t=0.1350, review t=0.1, abnormal t=0.585).
+
+Accuracy (argmax / blast threshold):     86.1% / 84.5%
+Macro-F1 (argmax / blast threshold):     0.698 / 0.676
+Blast sensitivity (argmax / threshold):  93.0% / 96.7%  (n=885; target >90%)
+Blast precision (argmax / threshold):    75.0% / 57.6%
+Normal FPR (Level 1, argmax / thresh):   3.6% / 4.4%  (target <5%)
+Level 1 sensitivity (IG+blast; arg/thr): 87.2% / 87.5%
+Level 1 sens. incl. VLY/PC/PLY (arg/thr):86.6% / 87.0%
+Review flag (blast+IG>=t) on blasts:     98.4%, FPR on normals 9.0%
+Blast-or-IG argmax on blasts:            94.6%
+Blasts called lymphocyte (argmax):       27
+
+Called as (not training classes):
+  VLY: n=223 {'blast': 74, 'lymphocyte': 65, 'reactive_lymphocyte': 32, 'erythroblast': 21, 'monocyte': 19, 'immature_granulocyte': 11, 'neutrophil_segmented': 1} | L1 abnormal 0.6188340807174888
+  PC: n=12 {'lymphocyte': 10, 'blast': 1, 'erythroblast': 1} | L1 abnormal 0.16666666666666666
+  PLY: n=2 {'lymphocyte': 1, 'blast': 1} | L1 abnormal 0.5
+
+Caveats: our erythroblast class has no WBCBench counterpart; MMY/MY/PMY pooled as IG; current (corrected) labels,
+not leaderboard-comparable; cases are films, not patients; one run, no confidence intervals.
+Aggregate metrics only. No WBCBench images are saved or shown.
+For research and education use only — not for diagnosis.
+
+Phase 2c (locked) vs Phase 2d on WBCBench:
+  blast_sensitivity_argmax                             2c 0.9254  2d 0.9299
+  blast_sensitivity_threshold                          2c 0.9345  2d 0.9672
+  normal_fpr_argmax                                    2c 0.03094  2d 0.03556
+  normal_fpr_threshold                                 2c 0.04025  2d 0.04353
+  blast_called_lymphocyte_argmax                       2c 32  2d 27
+  review_flag_blast_sensitivity                        2c 0.9763  2d 0.9842
+  review_flag_fpr_on_normal                            2c 0.04936  2d 0.08968
+  level1_abnormal_sensitivity_incl_VLY_PC_PLY_argmax   2c 0.8496  2d 0.8659
+  level2_macro_f1_argmax                               2c 0.7817  2d 0.6984
+  vly_level1_abnormal_frac_argmax                      2c 0.3094  2d 0.6188
+  vly_called_blast_argmax                              2c 35  2d 74
+  vly_review_flag_frac                                 2c 0.4619  2d 0.6592

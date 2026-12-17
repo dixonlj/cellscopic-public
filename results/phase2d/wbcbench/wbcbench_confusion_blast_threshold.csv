@@ -1,0 +1,11 @@
+,neutrophil_segmented,neutrophil_band,lymphocyte,monocyte,eosinophil,basophil,immature_granulocyte,erythroblast,blast,reactive_lymphocyte
+neutrophil_segmented,6823,1081,14,63,22,70,86,8,1,10
+neutrophil_band,6,83,1,13,0,1,21,1,0,0
+lymphocyte,7,1,3833,15,1,1,15,48,329,49
+monocyte,8,8,17,1298,1,1,58,0,127,15
+eosinophil,55,7,0,9,410,0,9,1,1,0
+basophil,0,1,3,0,3,281,2,0,10,3
+immature_granulocyte,2,15,13,20,2,9,302,0,47,4
+erythroblast,0,0,0,0,0,0,0,0,0,0
+blast,0,0,17,2,2,0,5,2,856,1
+reactive_lymphocyte,1,0,54,9,0,0,9,11,115,24

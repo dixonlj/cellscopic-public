@@ -1,0 +1,160 @@
+{
+ "dataset": "WBCBench 2026 pristine phase2_test (current labels, incl. post-challenge corrections)",
+ "n_total": 16467,
+ "n_scored_9class": 16453,
+ "n_unscored_VLY_PC_PLY": 14,
+ "blast_support": 885,
+ "normal_support": 14931,
+ "locked_thresholds": {
+  "backbone": "dinobloom_b",
+  "blast_threshold": 0.135,
+  "review_threshold": 0.1,
+  "abnormal_threshold": 0.585,
+  "selected": "ft1"
+ },
+ "level2_accuracy_argmax": 0.8608156567191394,
+ "level2_macro_f1_argmax": 0.698437052838189,
+ "level2_accuracy_threshold": 0.8454385218501185,
+ "level2_macro_f1_threshold": 0.6758335279639464,
+ "blast_sensitivity_argmax": 0.9299435028248587,
+ "blast_precision_argmax": 0.7502278942570647,
+ "blast_sensitivity_threshold": 0.9672316384180791,
+ "blast_precision_threshold": 0.576043068640646,
+ "normal_fpr_argmax": 0.03556359252561784,
+ "normal_fpr_threshold": 0.043533587837385306,
+ "level1_abnormal_sensitivity_argmax": 0.8718791064388962,
+ "level1_abnormal_sensitivity_threshold": 0.8745072273324573,
+ "level1_fpr_on_normal_argmax": 0.03556359252561784,
+ "level1_fpr_on_normal_threshold": 0.043533587837385306,
+ "level1_abnormal_sensitivity_incl_VLY_PC_PLY_argmax": 0.8658854166666666,
+ "level1_abnormal_sensitivity_incl_VLY_PC_PLY_threshold": 0.8697916666666666,
+ "blast_or_ig_argmax_sensitivity": 0.9457627118644067,
+ "review_flag_blast_sensitivity": 0.984180790960452,
+ "review_flag_fpr_on_normal": 0.08967919094501373,
+ "blast_called_lymphocyte_argmax": 27,
+ "vly_level1_abnormal_frac_argmax": 0.6188340807174888,
+ "vly_called_blast_argmax": 74,
+ "vly_review_flag_frac": 0.6591928251121076,
+ "checkpoint": "cellscopic_phase2d_dinobloom_b.pth",
+ "classes": [
+  "neutrophil_segmented",
+  "neutrophil_band",
+  "lymphocyte",
+  "monocyte",
+  "eosinophil",
+  "basophil",
+  "immature_granulocyte",
+  "erythroblast",
+  "blast",
+  "reactive_lymphocyte"
+ ],
+ "notes": [
+  "Model, stain reference and thresholds locked in the training kernel before any external data; WBCBench used for nothing but this score.",
+  "Our erythroblast class has no WBCBench counterpart: any erythroblast call is an error.",
+  "WBCBench MMY/MY/PMY are pooled into our immature_granulocyte class.",
+  "Labels are the current release (257 test labels corrected after the challenge); not comparable to the leaderboard.",
+  "WBCBench cases are blood films, not patients; some people appear in several splits.",
+  "Phase 2d scores VLY as reactive_lymphocyte, so macro-F1 and the scored Level-1 sensitivity include one more class than 2c; blast, normal-FPR and VLY rows are like-for-like."
+ ],
+ "disclaimer": "For research and education use only \u2014 not for diagnosis.",
+ "called_as_unscored": {
+  "VLY": {
+   "n": 223,
+   "called_as": {
+    "blast": 74,
+    "lymphocyte": 65,
+    "reactive_lymphocyte": 32,
+    "erythroblast": 21,
+    "monocyte": 19,
+    "immature_granulocyte": 11,
+    "neutrophil_segmented": 1
+   },
+   "level1_abnormal_frac_argmax": 0.6188340807174888,
+   "level1_abnormal_frac_threshold": 0.6905829596412556,
+   "review_flag_frac": 0.6591928251121076
+  },
+  "PC": {
+   "n": 12,
+   "called_as": {
+    "lymphocyte": 10,
+    "blast": 1,
+    "erythroblast": 1
+   },
+   "level1_abnormal_frac_argmax": 0.16666666666666666,
+   "level1_abnormal_frac_threshold": 0.25,
+   "review_flag_frac": 0.4166666666666667
+  },
+  "PLY": {
+   "n": 2,
+   "called_as": {
+    "lymphocyte": 1,
+    "blast": 1
+   },
+   "level1_abnormal_frac_argmax": 0.5,
+   "level1_abnormal_frac_threshold": 1.0,
+   "review_flag_frac": 1.0
+  }
+ },
+ "phase2c_vs_2d": [
+  {
+   "metric": "blast_sensitivity_argmax",
+   "phase2c": 0.9254237288135593,
+   "phase2d": 0.9299435028248587
+  },
+  {
+   "metric": "blast_sensitivity_threshold",
+   "phase2c": 0.9344632768361582,
+   "phase2d": 0.9672316384180791
+  },
+  {
+   "metric": "normal_fpr_argmax",
+   "phase2c": 0.030942334739803096,
+   "phase2d": 0.03556359252561784
+  },
+  {
+   "metric": "normal_fpr_threshold",
+   "phase2c": 0.04025182506195164,
+   "phase2d": 0.043533587837385306
+  },
+  {
+   "metric": "blast_called_lymphocyte_argmax",
+   "phase2c": 32,
+   "phase2d": 27
+  },
+  {
+   "metric": "review_flag_blast_sensitivity",
+   "phase2c": 0.976271186440678,
+   "phase2d": 0.984180790960452
+  },
+  {
+   "metric": "review_flag_fpr_on_normal",
+   "phase2c": 0.04936039113254303,
+   "phase2d": 0.08967919094501373
+  },
+  {
+   "metric": "level1_abnormal_sensitivity_incl_VLY_PC_PLY_argmax",
+   "phase2c": 0.849609375,
+   "phase2d": 0.8658854166666666
+  },
+  {
+   "metric": "level2_macro_f1_argmax",
+   "phase2c": 0.781680312138596,
+   "phase2d": 0.698437052838189
+  },
+  {
+   "metric": "vly_level1_abnormal_frac_argmax",
+   "phase2c": 0.3094170403587444,
+   "phase2d": 0.6188340807174888
+  },
+  {
+   "metric": "vly_called_blast_argmax",
+   "phase2c": 35,
+   "phase2d": 74
+  },
+  {
+   "metric": "vly_review_flag_frac",
+   "phase2c": 0.4618834080717489,
+   "phase2d": 0.6591928251121076
+  }
+ ]
+}

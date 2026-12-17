@@ -1,0 +1,82 @@
+source,original_label,mapped_to,note
+AML_LMU/PBC,(Phase 1 map),unchanged,"frozen Phase 2 splits; LMU split by patient, PBC by image"
+Raabin,neutrophil,neutrophil_unsplit,Train+TestA -> train; TestB -> normal-FPR shift tray
+Raabin,lymphocyte,lymphocyte,Train+TestA -> train; TestB -> normal-FPR shift tray
+Raabin,eosinophil,eosinophil,Train+TestA -> train; TestB -> normal-FPR shift tray
+Raabin,monocyte,monocyte,Train+TestA -> train; TestB -> normal-FPR shift tray
+Raabin,basophil,basophil,Train+TestA -> train; TestB -> normal-FPR shift tray
+DeepAPL,Segmented neutrophils,neutrophil_segmented,
+DeepAPL,Band neutrophils,neutrophil_band,
+DeepAPL,Lymphocyte,lymphocyte,
+DeepAPL,Monocyte,monocyte,
+DeepAPL,Eosinophils,eosinophil,
+DeepAPL,Basophil,basophil,
+DeepAPL,Myelocyte,immature_granulocyte,
+DeepAPL,Metamyelocyte,immature_granulocyte,
+DeepAPL,Promyelocyte,immature_granulocyte,AML (non-APL) patients
+DeepAPL,Erythroblast,erythroblast,
+DeepAPL,"Blast, no lineage spec",blast,AML (non-APL) patients
+DeepAPL,"Lymphocyte, variant",reactive_lymphocyte,
+DeepAPL,Promyelocyte / Blast in APL patients,HELD ASIDE: abnormal_promyelocyte_candidate,APL abnormal promyelocytes must not be taught as IG or blast; scored separately
+DeepAPL,Smudge cells,excluded,outside the 10 classes
+DeepAPL,Promonocyte,excluded,outside the 10 classes
+DeepAPL,Giant thrombocyte,excluded,outside the 10 classes
+DeepAPL,Plasma cells,excluded,outside the 10 classes
+DeepAPL,Arifact,excluded,outside the 10 classes
+DeepAPL,Unidentified,excluded,outside the 10 classes
+DeepAPL,Thrombocyte aggregation,excluded,outside the 10 classes
+DeepAPL,Young Unidentified,excluded,outside the 10 classes
+DeepAPL,Prolymphocyte,excluded,outside the 10 classes
+MultiFocus,seg_neutrophil,neutrophil_segmented,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,band_neutrophil,neutrophil_band,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,lymphocyte,lymphocyte,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,monocyte,monocyte,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,eosinophil,eosinophil,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,basophil,basophil,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,myelocyte,immature_granulocyte,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,metamyelocyte,immature_granulocyte,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,promyelocyte,immature_granulocyte,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,n_rbc,erythroblast,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,blast,blast,NOT trained on (2d): leave-one-source-out selection/threshold tray
+MultiFocus,abnormal_lymphocyte,reactive_lymphocyte,NOT trained on (2d): leave-one-source-out selection/threshold tray; 'abnormal lymphocyte' used as reactive proxy (may include some neoplastic lymphs)
+MultiFocus,immature_wbc,excluded,ambiguous bucket (paper: confused with blasts); not forced into IG
+MultiFocus,smudge,excluded,outside the 10 classes
+MultiFocus,agg_plt,excluded,outside the 10 classes
+MultiFocus,g_plt,excluded,outside the 10 classes
+MultiFocus,artifact,excluded,outside the 10 classes
+MultiFocus,unk_wbc,excluded,outside the 10 classes
+MultiFocus,z-stack,best-focus plane,plane with max Laplacian variance of 10
+MLL23,myeloblast,blast,image-level split (no patient IDs published)
+MLL23,promyelocyte,immature_granulocyte,image-level split (no patient IDs published)
+MLL23,myelocyte,immature_granulocyte,image-level split (no patient IDs published)
+MLL23,metamyelocyte,immature_granulocyte,image-level split (no patient IDs published)
+MLL23,normoblast,erythroblast,image-level split (no patient IDs published)
+MLL23,neutrophil_band,neutrophil_band,image-level split (no patient IDs published)
+MLL23,neutrophil_segmented,neutrophil_segmented,image-level split (no patient IDs published)
+MLL23,lymphocyte,lymphocyte,image-level split (no patient IDs published)
+MLL23,monocyte,monocyte,image-level split (no patient IDs published)
+MLL23,eosinophil,eosinophil,image-level split (no patient IDs published)
+MLL23,basophil,basophil,image-level split (no patient IDs published)
+MLL23,lymphocyte_reactive,reactive_lymphocyte,image-level split (no patient IDs published)
+MLL23,promyelocyte_atypical,HELD ASIDE: abnormal_promyelocyte_candidate,APL-type; scored separately
+MLL23,hairy_cell,excluded,Phase 3 classes
+MLL23,plasma_cell,excluded,Phase 3 classes
+MLL23,smudge_cell,excluded,Phase 3 classes
+MLL23,lymphocyte_large_granular,excluded,Phase 3 classes
+MLL23,lymphocyte_neoplastic,excluded,Phase 3 classes
+Bodzas,Neutrophile_Segment,neutrophil_segmented,TRAINED ON in 2d (image-level split; no patient IDs)
+Bodzas,Neutrophile_Band,neutrophil_band,TRAINED ON in 2d (image-level split; no patient IDs)
+Bodzas,Lymphocyte,lymphocyte,TRAINED ON in 2d (image-level split; no patient IDs)
+Bodzas,Monocyte,monocyte,TRAINED ON in 2d (image-level split; no patient IDs)
+Bodzas,Eosinophile,eosinophil,TRAINED ON in 2d (image-level split; no patient IDs)
+Bodzas,Basophile,basophil,TRAINED ON in 2d (image-level split; no patient IDs)
+Bodzas,Normoblast,erythroblast,TRAINED ON in 2d (image-level split; no patient IDs)
+Bodzas,Myeloblast,blast,TRAINED ON in 2d (image-level split; no patient IDs)
+Bodzas,Lymphoblast,blast,TRAINED ON in 2d (image-level split; no patient IDs)
+BCDD-SUST,Band_Neutrophil,neutrophil_band,box crop x1.3; slide-level split; boxes touching the field edge dropped
+BCDD-SUST,Monocyte,monocyte,box crop x1.3; slide-level split; boxes touching the field edge dropped
+BCDD-SUST,Normal_Lymphocyte,lymphocyte,box crop x1.3; slide-level split; boxes touching the field edge dropped
+BCDD-SUST,Reactive_Lymphocyte,reactive_lymphocyte,box crop x1.3; slide-level split; boxes touching the field edge dropped
+BCDD-SUST,Segmented_Neutrophil,neutrophil_segmented,box crop x1.3; slide-level split; boxes touching the field edge dropped
+BCDD-SUST,Giant_Platelet,excluded,platelets (Phase 4)
+BCDD-SUST,Platelet,excluded,platelets (Phase 4)

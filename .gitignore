@@ -1,0 +1,50 @@
+# Data and derived features: never commit
+data/
+data_local/
+work_local/
+runs_local/
+*.zip
+*.tar
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.h5
+*.onnx
+
+# Images: never commit
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.bmp
+*.gif
+*.svg
+
+# Per-cell tables and notebooks with mounted data
+*_predictions.csv
+*_meta*.csv
+*.ipynb
+
+# Licensed evaluation sets
+wbcbench_local*/
+lld*/
+*leukemiaattri*
+
+# Secrets
+.env
+kaggle.json
+*.pem
+*.key
+
+# Python / OS
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store

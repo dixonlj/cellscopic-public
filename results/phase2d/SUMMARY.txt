@@ -1,0 +1,21 @@
+For research and education use only — not for diagnosis.
+Phase 2d backbone: dinobloom_b (selected ft1)
+
+KU-Optofil: locked Phase 2c vs Phase 2d
+  blast_sensitivity_argmax                 p2c  0.860  p2d  0.884
+  blast_sensitivity_threshold              p2c  0.860  p2d  0.907
+  blasts_called_lymphocyte                 p2c 10.000  p2d  4.000
+  normal_fpr_argmax                        p2c  0.013  p2d  0.030
+  normal_fpr_threshold                     p2c  0.018  p2d  0.033
+  reactive_level1_abnormal_frac            p2c  0.135  p2d  0.568
+  level2_accuracy_argmax                   p2c   n/a   p2d  0.929
+  level2_macro_f1_argmax                   p2c   n/a   p2d  0.802
+  level1_abnormal_sensitivity_argmax       p2c   n/a   p2d  0.934
+  review_flag_blast_sensitivity            p2c   n/a   p2d  0.930
+  review_flag_fpr_on_normal                p2c   n/a   p2d  0.042
+  blast_or_ig_argmax_sensitivity           p2c   n/a   p2d  0.884
+
+Targets (KU): {"ku_blast_sensitivity_gt_90_argmax": false, "ku_blast_sensitivity_gt_90_threshold": true, "ku_normal_fpr_lt_5_argmax": true, "ku_normal_fpr_lt_5_threshold": true}
+Held-aside promyelocytes: {"APL abnormal promyelocyte candidate": {"n": 688, "called_as": {"blast": 402, "eosinophil": 105, "immature_granulocyte": 96, "basophil": 32, "reactive_lymphocyte": 23, "monocyte": 12, "lymphocyte": 11, "neutrophil_segmented": 5, "erythroblast": 1, "neutrophil_band": 1}, "level1_abnormal_frac_argmax": 0.7587209302325582, "review_flag_frac": 0.8604651162790697}, "MLL23 atypical promyelocyte": {"n": 600, "called_as": {"blast": 388, "immature_granulocyte": 170, "monocyte": 30, "reactive_lymphocyte": 9, "neutrophil_band": 2, "lymphocyte": 1}, "level1_abnormal_frac_argmax": 0.945, "review_flag_frac": 0.99}}
+KU reactive lymphs: {"n": 74, "called_as": {"reactive_lymphocyte": 38, "lymphocyte": 27, "monocyte": 5, "blast": 4}, "level1_abnormal_frac_argmax": 0.5675675675675675, "recall_reactive_argmax": 0.5135135135135135, "called_blast": 4, "note": "2d: reactive_lymphocyte IS a training class (DeepAPL variant + BCDD-SUST + MLL23)"}
+Runtime 132 min
