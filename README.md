@@ -14,6 +14,7 @@ Headline aggregate results (details in [`RESULTS.md`](RESULTS.md)):
 |---|---|---|
 | KU-Optofil (CC BY 4.0) | 83/86 = 96.5% | Blasts come from 3 patients |
 | WBCBench 2026 (re-used development benchmark, aggregate only) | 862/885 = 97.4% | Non-commercial, no redistribution |
+| [Wuhan ALSNet lymphoblasts](results/wuhan.md) (bone marrow, CC BY-SA 4.0) | 13,246/13,494 = 98.16% | Whole image used instead of the locked crop; not comparable with earlier 2d numbers; no specificity |
 
 Later experiments (a larger DinoBloom-L backbone, a lymph specialist head, crop changes, a monoblast head) did not beat Model 2d, so Model 2d stays the reference.
 
