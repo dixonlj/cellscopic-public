@@ -36,6 +36,10 @@ Later experiments quote the review-queue flag rule on WBCBench: 862/885 blasts f
 
 Aggregate confusion matrices and per-class tables for 2d are in `results/phase2d/`.
 
+### cAItomorph patient-level test (CC BY 4.0)
+
+Frozen Model 2d: AUROC 0.846 (95% CI 0.761–0.920) for the per-patient share of flagged cells, acute leukemia (n = 46) vs healthy + reactive (n = 141). **Pass** against the bar fixed in advance. Not an independent external test: cAItomorph is from the same laboratory as MLL23, a Model 2d training source. Details in [`results/caitomorph.md`](results/caitomorph.md).
+
 ### Known weaknesses of Model 2d
 
 - Reactive lymphocytes are often confused with blasts.

@@ -1,0 +1,174 @@
+{
+ "disclaimer": "For research and education use only — not for diagnosis.",
+ "complete_409": true,
+ "n_patients": 409,
+ "cells_scored": 201560,
+ "cells_failed": 0,
+ "locate_fail_cells": 0,
+ "reflect_padded_cells": 38105,
+ "primary_F_acute_vs_healthy_reactive": {
+  "auroc": 0.8459759481961147,
+  "ci": [
+   0.7609466543324083,
+   0.9204459605303731
+  ],
+  "n_pos": 46,
+  "n_neg": 141,
+  "verdict": "Pass"
+ },
+ "secondary_descriptive": {
+  "ALL_vs_ctrl_F": {
+   "n": 7,
+   "auroc": 0.8885511651469098,
+   "ci": [
+    0.7097137791286727,
+    0.9989868287740629
+   ]
+  },
+  "AML_vs_ctrl_F": {
+   "n": 37,
+   "auroc": 0.8295955529998084,
+   "ci": [
+    0.7338484761357101,
+    0.9170021084914702
+   ]
+  },
+  "AL_nos_vs_ctrl_F": {
+   "n": 2,
+   "auroc": 1.0,
+   "ci": [
+    1.0,
+    1.0
+   ]
+  },
+  "blast_only_B_acute_vs_ctrl": {
+   "auroc": 0.8753469010175763,
+   "ci": [
+    0.8002621029910577,
+    0.9391034535923527
+   ]
+  },
+  "reactive_vs_healthy_F": {
+   "auroc": 0.47895622895622897,
+   "ci": [
+    0.3648298460798461,
+    0.5937950937950938
+   ]
+  },
+  "group_Lymphoma": {
+   "n": 57,
+   "F_median": 0.052,
+   "F_q25": 0.024096385542168676,
+   "F_q75": 0.1462925851703407,
+   "B_median": 0.03206412825651302,
+   "auroc_vs_ctrl_F": 0.6429637924598731,
+   "ci": [
+    0.5459702003235037,
+    0.7334826427771557
+   ]
+  },
+  "group_MDS": {
+   "n": 38,
+   "F_median": 0.034,
+   "F_q25": 0.019527054108216434,
+   "F_q75": 0.06159318637274549,
+   "B_median": 0.022044088176352707,
+   "auroc_vs_ctrl_F": 0.5106382978723404,
+   "ci": [
+    0.40714818962299365,
+    0.6108645949981336
+   ]
+  },
+  "group_MDS-MPN": {
+   "n": 22,
+   "F_median": 0.050058116232464936,
+   "F_q25": 0.03201603206412826,
+   "F_q75": 0.1025,
+   "B_median": 0.028026052104208415,
+   "auroc_vs_ctrl_F": 0.6797227595099935,
+   "ci": [
+    0.561246776273372,
+    0.7941690844616376
+   ]
+  },
+  "group_MPN": {
+   "n": 48,
+   "F_median": 0.040999999999999995,
+   "F_q25": 0.014,
+   "F_q75": 0.0805,
+   "B_median": 0.012,
+   "auroc_vs_ctrl_F": 0.524822695035461,
+   "ci": [
+    0.41962174940898345,
+    0.6297281323877069
+   ]
+  },
+  "group_Plasma cell neoplasm": {
+   "n": 57,
+   "F_median": 0.036072144288577156,
+   "F_q25": 0.026,
+   "F_q75": 0.06237424547283702,
+   "B_median": 0.02,
+   "auroc_vs_ctrl_F": 0.5288664924723155,
+   "ci": [
+    0.4386555928829165,
+    0.6169606196341918
+   ]
+  },
+  "group_Acute leukemia": {
+   "n": 46,
+   "F_median": 0.183,
+   "F_q25": 0.07150000000000001,
+   "F_q75": 0.3443333333333333,
+   "B_median": 0.125,
+   "auroc_vs_ctrl_F": 0.8459759481961147,
+   "ci": [
+    0.7609466543324083,
+    0.9204459605303731
+   ]
+  },
+  "group_Reactive changes": {
+   "n": 42,
+   "F_median": 0.03203006012024048,
+   "F_q25": 0.0125,
+   "F_q75": 0.07206626506024097,
+   "B_median": 0.012036120433638362
+  },
+  "group_Healthy": {
+   "n": 99,
+   "F_median": 0.03225806451612903,
+   "F_q25": 0.01805418065045754,
+   "F_q75": 0.059,
+   "B_median": 0.016
+  },
+  "duplicate_sensitivity": {
+   "removed": 0,
+   "auroc": 0.8459759481961147,
+   "ci": [
+    0.7609466543324083,
+    0.9204459605303731
+   ]
+  }
+ },
+ "note": "Per-cell recall and confusion matrices not possible (no cell labels). No patient-level threshold was fixed in advance, so no patient confusion matrix.",
+ "data_credit": "cAItomorph test set, Dasdelen et al., Leukemia 2026, doi 10.1038/s41375-026-02934-1, CC BY 4.0. https://nefeli.helmholtz-munich.de/records/9bv4e-3ag16",
+ "independence": "Not an independent external test: same laboratory as MLL23, a Model 2d training source.",
+ "duplicate_check": {
+  "thresholds": {
+   "hamming_max": 6,
+   "ncc_min": 0.98
+  },
+  "caito_images": 201560,
+  "caito_read_failures": 0,
+  "mll23_images": 41621,
+  "mll23_read_failures": 0,
+  "exact_duplicate_cells": 0,
+  "near_candidate_pairs": 2793,
+  "near_confirmed_pairs": 0,
+  "near_duplicate_cells_confirmed": 0,
+  "duplicate_cells_any": 0,
+  "patients_with_duplicate": 0,
+  "complete": true
+ },
+ "disclaimer_end": "For research and education use only — not for diagnosis."
+}

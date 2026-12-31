@@ -17,10 +17,15 @@ Headline aggregate results (details in [`RESULTS.md`](RESULTS.md)):
 
 Later experiments (a larger DinoBloom-L backbone, a lymph specialist head, crop changes, a monoblast head) did not beat Model 2d, so Model 2d stays the reference.
 
+## cAItomorph patient-level test
+
+Frozen Model 2d separated acute leukemia patients (n = 46) from healthy donors and patients with reactive changes (n = 141) by the share of flagged cells, with an **AUROC of 0.846 (95% CI 0.761–0.920)**, meeting the bar set in advance. This is **not an independent external test**: cAItomorph comes from the same laboratory as MLL23, one of Model 2d's training datasets. See [`results/caitomorph.md`](results/caitomorph.md).
+
 ## What is in this repository
 
 - `src/phase2d/`: Model 2d training and WBCBench evaluation scripts (written for Kaggle).
 - `src/experiments/`: scripts for the later experiments. They are shared for transparency. Several are kernel fragments that expect constants or cached features supplied by a generator script, and data paths are read from environment variables or relative folders.
+- `src/caitomorph/`: scoring, analysis and duplicate-check scripts for the cAItomorph test.
 - `results/`: aggregate summaries, per-class tables and aggregate confusion matrices.
 - `docs/DATASETS.md`: every dataset and model used, its licence, official source, and required credit.
 - `LICENSE` (Apache-2.0, code only) and `NOTICE` (DinoBloom attribution).
