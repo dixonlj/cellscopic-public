@@ -1,6 +1,6 @@
 **For research and education use only — not for diagnosis.**
 
-# Wuhan ALSNet lymphoblast test of frozen Model 2d — RESULTS (aggregate only)
+# Wuhan ALSNet lymphoblast and normal-cell tests of frozen Model 2d — RESULTS (aggregate only)
 
 ## Comparison of whole-image and cropped inputs
 
@@ -60,7 +60,7 @@ A regression check compared the original automatic crop with the clamped crop on
 ### Caveats for all three runs
 
 - The images are **bone marrow, not peripheral blood**.
-- **All test cells were lymphoblasts, so specificity is untested.** This page reports no false-flag rate or precision. A run on the dataset's normal marrow cells is in progress (as of January 1, 2027).
+- **All cells in these three lymphoblast runs were lymphoblasts, so those runs did not measure specificity.** The later [normal-cell test](#normal-cell-false-flag-test) measured false flags separately.
 - There are **no patient IDs**, so the cell-level confidence intervals are too tight: cells from the same patient may be correlated.
 - Capping and shifting the window changes the context around the cell.
 - The 12 fixed-crop sanity images recorded 12 located cells and 0 padded crops. The planned visual review of that contact sheet was not performed, because the sheet remained in the scoring environment.
@@ -130,6 +130,147 @@ Every value within these bounds meets the pass bar.
 - There are no patient IDs, so clustering is not possible. The confidence intervals are cell-level and probably too narrow, because cells from the same patient are correlated.
 - All test cells were lymphoblasts, so specificity is untested and there is no false-flag rate or precision, and no confusion matrix against other classes. Model 2d predicted blast for 12,724 of 13,494 images (94.29%), so it may over-call blasts on bone marrow.
 - Overlap with Model 2d's training data was not checked.
+
+## Normal-cell false-flag test
+
+Frozen Model 2d was run on a Google Colab Tesla T4 (float32) with the **default clamped crop** and the same locked cutoffs. All 15 downloaded archives matched their Zenodo sizes and MD5 checksums. A seeded sample of up to 1,500 deduplicated images per normal class and up to 500 per separate-stratum class was used.
+
+- [SPEC_PLAN.md](../src/wuhan/normals/SPEC_PLAN.md), original SHA-256 `6865763a5d139b09a888b9c19eca71ebfac22d20e9f6df94721ad53c0841b793`
+- [SPEC_AMENDMENT_1.md](../src/wuhan/normals/SPEC_AMENDMENT_1.md), original SHA-256 `13faa100f208674a6014f5d7cba088e3604a9b0ddd1a2c08a335c0484b0393f0`: change from Kaggle CPU to Colab GPU before scoring.
+- [Scoring and analysis code](../src/wuhan/normals/README.md)
+
+### Primary result
+
+**False flags: 755/7,828 = 9.64%** (95% Wilson CI 9.01%–10.32%).
+**Specificity: 7,073/7,828 = 90.36%** (95% Wilson CI 89.68%–90.99%).
+Descriptive band: **good**. The pooled figure hides higher false-flag rates for monocytes (23.27%) and lymphocytes (19.27%). These bands are descriptive, not pass/fail: good ≤10%, concerning >10% to 25%, poor >25%.
+
+Secondary: unweighted mean across normal classes 9.02%; weighted by deduplicated class counts 8.90%.
+Blast-only rule on normal cells: 558/7828 = 7.13%.
+Normal-cell flag triggers: both 262; abnormal only 197; blast only 296.
+
+### Inventory and deduplication
+
+| Class | Group | Images | Decode failures | Duplicates removed | Deduplicated | Sampled | Scored | Scoring failures |
+|---|---|---|---|---|---|---|---|---|
+| Lymphocyte | normal | 19368 | 0 | 0 | 19368 | 1500 | 1500 | 0 |
+| Monocyte | normal | 7225 | 0 | 3 | 7222 | 1500 | 1500 | 0 |
+| Segmented_neutrophil | normal | 17124 | 0 | 0 | 17124 | 1500 | 1500 | 0 |
+| Band_neutrophil | normal | 16836 | 0 | 0 | 16836 | 1500 | 1500 | 0 |
+| Eosinophil | normal | 3469 | 0 | 0 | 3469 | 1500 | 1500 | 0 |
+| Basophil | normal | 328 | 0 | 0 | 328 | 328 | 328 | 0 |
+| Erythroblast | separate | 32941 | 0 | 29 | 32912 | 500 | 500 | 0 |
+| Proerythroblast | separate | 1233 | 0 | 0 | 1233 | 500 | 500 | 0 |
+| Promyelocyte | separate | 1494 | 0 | 0 | 1494 | 500 | 500 | 0 |
+| Myelocyte | separate | 6275 | 0 | 0 | 6275 | 500 | 500 | 0 |
+| Metamyelocyte | separate | 11344 | 0 | 0 | 11344 | 500 | 500 | 0 |
+| Plasma cell | separate | 9656 | 1 | 16 | 9639 | 500 | 500 | 0 |
+| Promonocyte | separate | 4914 | 0 | 1105 | 3809 | 500 | 500 | 0 |
+
+### Normal WBC by class
+
+| Class | Flagged/scored | False-flag rate | 95% Wilson CI | Specificity | Correct argmax | Descriptive band |
+|---|---|---|---|---|---|---|
+| Lymphocyte | 289/1500 | 19.27% | 17.35%–21.34% | 80.73% | 1354/1500 | concerning |
+| Monocyte | 349/1500 | 23.27% | 21.20%–25.47% | 76.73% | 917/1500 | concerning |
+| Segmented_neutrophil | 3/1500 | 0.20% | 0.07%–0.59% | 99.80% | 1258/1500 | good |
+| Band_neutrophil | 4/1500 | 0.27% | 0.10%–0.68% | 99.73% | 1117/1500 | good |
+| Eosinophil | 94/1500 | 6.27% | 5.15%–7.61% | 93.73% | 1338/1500 | good |
+| Basophil | 16/328 | 4.88% | 3.02%–7.78% | 95.12% | 308/328 | good |
+
+Overall correct argmax classification: 6292/7828 (80.38%).
+
+### Separate stratum (not counted as false flags)
+
+Erythroid precursors, immature granulocytes, plasma cells and promonocytes are excluded from specificity. Many are normal constituents of bone marrow, but Model 2d was expected to flag most of these cell types for review.
+
+**Pooled: 2,539/3,500 = 72.54%** (95% Wilson CI 71.04%–74.00%).
+
+| Class | Flagged/scored | Flag rate | 95% Wilson CI |
+|---|---|---|---|
+| Erythroblast | 460/500 | 92.00% | 89.29%–94.07% |
+| Proerythroblast | 494/500 | 98.80% | 97.41%–99.45% |
+| Promyelocyte | 442/500 | 88.40% | 85.30%–90.92% |
+| Myelocyte | 382/500 | 76.40% | 72.49%–79.91% |
+| Metamyelocyte | 77/500 | 15.40% | 12.50%–18.83% |
+| Plasma cell | 363/500 | 72.60% | 68.53%–76.33% |
+| Promonocyte | 321/500 | 64.20% | 59.90%–68.28% |
+
+Of the 500 metamyelocytes, 263 (52.6%) were predicted as band neutrophils.
+
+### Predicted classes
+
+The table below shows what the false flags on normal cells were predicted as, and the overall distributions.
+
+| Predicted class | Normal false flags | Share of false flags | All normal cells | All separate-stratum cells |
+|---|---|---|---|---|
+| neutrophil_segmented | 1 | 0.13% | 1482 | 2 |
+| neutrophil_band | 2 | 0.26% | 1221 | 274 |
+| lymphocyte | 184 | 24.37% | 1506 | 242 |
+| monocyte | 51 | 6.75% | 989 | 258 |
+| eosinophil | 9 | 1.19% | 1387 | 12 |
+| basophil | 14 | 1.85% | 648 | 146 |
+| immature_granulocyte | 179 | 23.71% | 243 | 1103 |
+| erythroblast | 18 | 2.38% | 22 | 594 |
+| blast | 247 | 32.72% | 247 | 699 |
+| reactive_lymphocyte | 50 | 6.62% | 83 | 170 |
+
+Columns for the confusion matrix: Seg N = segmented neutrophil, Band N = band neutrophil, Lymph = lymphocyte, Mono = monocyte, Eos = eosinophil, Baso = basophil, IG = immature granulocyte, Erythro = erythroblast, React L = reactive lymphocyte.
+
+### Confusion matrix
+
+Rows are dataset classes; columns are Model 2d argmax predictions.
+
+| True class | Seg N | Band N | Lymph | Mono | Eos | Baso | IG | Erythro | Blast | React L |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Lymphocyte | 0 | 0 | 1354 | 11 | 0 | 2 | 1 | 14 | 102 | 16 |
+| Monocyte | 1 | 47 | 138 | 917 | 2 | 68 | 146 | 1 | 126 | 54 |
+| Segmented_neutrophil | 1258 | 47 | 0 | 9 | 27 | 153 | 3 | 3 | 0 | 0 |
+| Band_neutrophil | 220 | 1117 | 2 | 49 | 19 | 82 | 5 | 2 | 0 | 4 |
+| Eosinophil | 3 | 6 | 4 | 3 | 1338 | 35 | 87 | 2 | 17 | 5 |
+| Basophil | 0 | 4 | 8 | 0 | 1 | 308 | 1 | 0 | 2 | 4 |
+| Erythroblast | 0 | 0 | 40 | 3 | 0 | 2 | 1 | 431 | 19 | 4 |
+| Proerythroblast | 0 | 0 | 9 | 0 | 0 | 2 | 14 | 7 | 448 | 20 |
+| Promyelocyte | 0 | 0 | 0 | 11 | 2 | 39 | 422 | 0 | 25 | 1 |
+| Myelocyte | 1 | 9 | 5 | 7 | 2 | 67 | 397 | 1 | 5 | 6 |
+| Metamyelocyte | 1 | 263 | 32 | 78 | 4 | 16 | 88 | 2 | 1 | 15 |
+| Plasma cell | 0 | 0 | 132 | 12 | 2 | 2 | 10 | 153 | 113 | 76 |
+| Promonocyte | 0 | 2 | 24 | 147 | 2 | 18 | 171 | 0 | 88 | 48 |
+
+### Crop and duplicate checks
+
+| Class | Located | Not located | Clamped | Shifted | Padded | Thumbnailed | Near-duplicate pairs in sample |
+|---|---|---|---|---|---|---|---|
+| Lymphocyte | 1500 | 0 | 1431 | 1489 | 0 | 0 | 1 |
+| Monocyte | 1500 | 0 | 1398 | 1465 | 0 | 14 | 33 |
+| Segmented_neutrophil | 1500 | 0 | 1276 | 1463 | 0 | 0 | 5 |
+| Band_neutrophil | 1500 | 0 | 1359 | 1474 | 0 | 2 | 0 |
+| Eosinophil | 1500 | 0 | 1422 | 1454 | 0 | 30 | 21 |
+| Basophil | 328 | 0 | 321 | 322 | 0 | 2 | 7 |
+| Erythroblast | 500 | 0 | 300 | 435 | 0 | 1 | 0 |
+| Proerythroblast | 500 | 0 | 460 | 477 | 0 | 24 | 0 |
+| Promyelocyte | 500 | 0 | 490 | 495 | 0 | 38 | 0 |
+| Myelocyte | 500 | 0 | 490 | 500 | 0 | 9 | 0 |
+| Metamyelocyte | 500 | 0 | 476 | 496 | 0 | 2 | 0 |
+| Plasma cell | 500 | 0 | 293 | 352 | 0 | 24 | 0 |
+| Promonocyte | 500 | 0 | 305 | 349 | 0 | 8 | 0 |
+
+Exact pixel images shared across classes: 75. Sampled images affected: 17. Cross-class duplicates and near-duplicates were reported only and retained.
+
+Recorded time: downloads 115.7 min; deduplication and sampling 19.1 min; scoring 7.0 min.
+
+### Caveats for the normal-cell test
+
+- These images are **bone marrow, not peripheral blood**. Model 2d was built for peripheral blood smears.
+- This was a **seeded sample of up to 1,500 images per normal class** (all 328 basophils) and up to 500 per separate-stratum class. Equal caps do not reproduce the dataset's natural class proportions.
+- There are **no patient IDs**. Cells may be correlated within patients or smears, so the cell-level Wilson confidence intervals are too tight.
+- The **lymphocyte label does not separate reactive lymphocytes**, which Model 2d is designed to flag.
+- The cells with **mature-cell labels come from a mix of leukemia patients** (ALL, AML and APL) **and healthy controls**, and cannot be separated by source patient.
+- **75 images appear in more than one class** and were kept, as planned. Seventeen sampled images were affected.
+- One plasma-cell image could not be decoded. Within classes, duplicates were removed before sampling, including 1,105 of 4,914 promonocyte images.
+- Other blasts, malignant cells, megakaryocytes, and ambiguous or artifact classes were excluded.
+- Scanner, stain and laboratory differences are possible. Overlap with training data was not checked. Dataset labels were taken as given.
+- The lymphoblast runs used Kaggle CPU. Colab GPU float32 results can differ slightly from CPU results near the cutoffs.
 
 ## Data credit
 

@@ -23,6 +23,8 @@ python src/wuhan/score_wuhan_lockedcrop.py
 python src/wuhan/score_wuhan_clamped.py
 ```
 
+The normal-cell false-flag test, including its plan, amendment, scoring and analysis code, is in [normals/](normals/README.md).
+
 The crop reruns use separate default folders with the suffixes `_lockedcrop` and `_clamped`. Downloads go to `WUHAN_TMP` (default `data_local/wuhan`) and outputs to `WUHAN_OUT` (default `runs_local/wuhan`). The per-image output files and contact sheet are local intermediates; do not commit them.
 
 The public copies differ from the executed scripts only in paths, imports, comments and the removal of sampled filenames from the inventory log.

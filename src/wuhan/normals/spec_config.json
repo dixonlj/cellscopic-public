@@ -1,0 +1,174 @@
+{
+ "credit": "Wang et al., ALSNet dataset, Zenodo 16901779, CC BY-SA 4.0.",
+ "disclaimer": "For research and education use only — not for diagnosis.",
+ "classes": [
+  {
+   "name": "Lymphocyte",
+   "stratum": "normal",
+   "files": [
+    "Lymphocyte.zip"
+   ],
+   "cap": 1500
+  },
+  {
+   "name": "Monocyte",
+   "stratum": "normal",
+   "files": [
+    "Monocyte.zip"
+   ],
+   "cap": 1500
+  },
+  {
+   "name": "Segmented_neutrophil",
+   "stratum": "normal",
+   "files": [
+    "Segmented_neutrophil_1.zip",
+    "Segmented_neutrophil_2.zip"
+   ],
+   "cap": 1500
+  },
+  {
+   "name": "Band_neutrophil",
+   "stratum": "normal",
+   "files": [
+    "Band_neutrophil.zip"
+   ],
+   "cap": 1500
+  },
+  {
+   "name": "Eosinophil",
+   "stratum": "normal",
+   "files": [
+    "Eosinophil.zip"
+   ],
+   "cap": 1500
+  },
+  {
+   "name": "Basophil",
+   "stratum": "normal",
+   "files": [
+    "Basophil.zip"
+   ],
+   "cap": 1500
+  },
+  {
+   "name": "Erythroblast",
+   "stratum": "separate",
+   "files": [
+    "Erythroblast_1.zip",
+    "Erythroblast_2.zip"
+   ],
+   "cap": 500
+  },
+  {
+   "name": "Proerythroblast",
+   "stratum": "separate",
+   "files": [
+    "Proerythroblast.zip"
+   ],
+   "cap": 500
+  },
+  {
+   "name": "Promyelocyte",
+   "stratum": "separate",
+   "files": [
+    "Promyelocyte.zip"
+   ],
+   "cap": 500
+  },
+  {
+   "name": "Myelocyte",
+   "stratum": "separate",
+   "files": [
+    "Myelocyte.zip"
+   ],
+   "cap": 500
+  },
+  {
+   "name": "Metamyelocyte",
+   "stratum": "separate",
+   "files": [
+    "Metamyelocyte.zip"
+   ],
+   "cap": 500
+  },
+  {
+   "name": "Plasma cell",
+   "stratum": "separate",
+   "files": [
+    "Plasma cell.zip"
+   ],
+   "cap": 500
+  },
+  {
+   "name": "Promonocyte",
+   "stratum": "separate",
+   "files": [
+    "Promonocyte.zip"
+   ],
+   "cap": 500
+  }
+ ],
+ "files": {
+  "Lymphocyte.zip": {
+   "size": 2568357033,
+   "md5": "524a22a50f5269f74160fb69a0715e68"
+  },
+  "Monocyte.zip": {
+   "size": 1881373975,
+   "md5": "5c3086aaf6ef0a59e0575d8e8735aa23"
+  },
+  "Segmented_neutrophil_1.zip": {
+   "size": 1843785265,
+   "md5": "5621326d9b481e56a7818f7af2d4e80c"
+  },
+  "Segmented_neutrophil_2.zip": {
+   "size": 1948852145,
+   "md5": "4b99ad8a414fbfcd556f2003113e45d8"
+  },
+  "Band_neutrophil.zip": {
+   "size": 3828804682,
+   "md5": "049828b76c982f8a6808dd82a3114eed"
+  },
+  "Eosinophil.zip": {
+   "size": 927303100,
+   "md5": "b0bab10ba26fb0d1543e70296036ef82"
+  },
+  "Basophil.zip": {
+   "size": 72478289,
+   "md5": "f7f7dde126cca8fcd8d34d3bfe8d3915"
+  },
+  "Erythroblast_1.zip": {
+   "size": 2518339716,
+   "md5": "b55cbf244123512ef8bc72a39be28f6d"
+  },
+  "Erythroblast_2.zip": {
+   "size": 1987013328,
+   "md5": "81106267a72c1ff7145dcf80df44f199"
+  },
+  "Proerythroblast.zip": {
+   "size": 314111694,
+   "md5": "50d01cc1c77dfc6d014433c68b1b3ce1"
+  },
+  "Promyelocyte.zip": {
+   "size": 575383437,
+   "md5": "420bb4c757d127408a0372c6d62ee312"
+  },
+  "Myelocyte.zip": {
+   "size": 1973470545,
+   "md5": "b25d13088b62504648705d6273528706"
+  },
+  "Metamyelocyte.zip": {
+   "size": 2471236227,
+   "md5": "b45088c262a7773931cde555707e2d32"
+  },
+  "Plasma cell.zip": {
+   "size": 1266765200,
+   "md5": "14c8db8d8bcf5cd8b7035b4d6e75af99"
+  },
+  "Promonocyte.zip": {
+   "size": 585877621,
+   "md5": "3954971fa782d2fcf8171dd44b3604e2"
+  }
+ }
+}

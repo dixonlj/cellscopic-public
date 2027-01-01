@@ -14,7 +14,7 @@ Headline aggregate results (details in [`RESULTS.md`](RESULTS.md)):
 |---|---|---|
 | KU-Optofil (CC BY 4.0) | 83/86 = 96.5% | Blasts come from 3 patients |
 | WBCBench 2026 (re-used development benchmark, aggregate only) | 862/885 = 97.4% | Non-commercial, no redistribution |
-| [Wuhan ALSNet lymphoblasts](results/wuhan.md) (bone marrow, CC BY-SA 4.0) | 13,197/13,494 = 97.80% (clamped crop, current default) | Original crop: 13,221/13,494 = 97.98%; whole image: 13,246/13,494 = 98.16%. Specificity untested: lymphoblasts only. Data: Wang et al., ALSNet dataset, [Zenodo 16901779](https://zenodo.org/records/16901779), CC BY-SA 4.0. |
+| [Wuhan ALSNet lymphoblasts](results/wuhan.md) (bone marrow, CC BY-SA 4.0) | 13,197/13,494 = 97.80% (clamped crop, current default) | Original crop: 13,221/13,494 = 97.98%; whole image: 13,246/13,494 = 98.16%. [Normal-cell test](results/wuhan.md#normal-cell-false-flag-test): 755/7,828 = 9.64% false flags, specificity 90.36% on bone marrow. Data: Wang et al., ALSNet dataset, [Zenodo 16901779](https://zenodo.org/records/16901779), CC BY-SA 4.0. |
 
 Later experiments (a larger DinoBloom-L backbone, a lymph specialist head, crop changes, a monoblast head) did not beat Model 2d, so Model 2d stays the reference.
 
